@@ -169,6 +169,15 @@ copy in the browser.
 `wrangler` package, and only `wrangler.config.ts` can set the assets
 directory. Nobody runs the `wrangler` CLI directly.
 
+`package.json` also has an `overrides` entry that pins `ws` to 8.23.1. The
+`miniflare` releases that `cf` and `wrangler` pull in pin `ws` 8.21.0 exactly,
+which has a high-severity advisory,
+[GHSA-37g9-w4hg-h9qr](https://github.com/advisories/GHSA-37g9-w4hg-h9qr)
+(memory exhaustion from pong replies). The fix is a patch release within the
+same major, so the override keeps `npm audit` clean without waiting for new
+`cf` and `wrangler` releases. Remove it once the `miniflare` versions they pull
+in depend on `ws` 8.23.0 or later (miniflare 5.20261201.0-beta is the first).
+
 **Hugo version:** It lives in exactly one place — the image tag in
 `docker-compose.yml`:
 
