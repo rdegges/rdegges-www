@@ -28,7 +28,7 @@ brew install hugo
 hugo server
 ```
 
-The pinned Hugo is v0.170.0 (see "Hugo version" below). There is only one Hugo
+The pinned Hugo is v0.170.1 (see "Hugo version" below). There is only one Hugo
 binary now: v0.170.0 removed the separate *extended* edition along with
 LibSass, its only reason to exist.
 This site has no Sass or SCSS (its CSS is plain `.css` in `assets/css/`, joined
@@ -169,11 +169,20 @@ copy in the browser.
 `wrangler` package, and only `wrangler.config.ts` can set the assets
 directory. Nobody runs the `wrangler` CLI directly.
 
+`package.json` also has an `overrides` entry that pins `ws` to 8.23.1. The
+`miniflare` releases that `cf` and `wrangler` pull in pin `ws` 8.21.0 exactly,
+which has a high-severity advisory,
+[GHSA-37g9-w4hg-h9qr](https://github.com/advisories/GHSA-37g9-w4hg-h9qr)
+(memory exhaustion from pong replies). The fix is a patch release within the
+same major, so the override keeps `npm audit` clean without waiting for new
+`cf` and `wrangler` releases. Remove it once the `miniflare` versions they pull
+in depend on `ws` 8.23.0 or later (miniflare 5.20261201.0-beta is the first).
+
 **Hugo version:** It lives in exactly one place — the image tag in
 `docker-compose.yml`:
 
 ```yaml
-image: ghcr.io/gohugoio/hugo:v0.170.0
+image: ghcr.io/gohugoio/hugo:v0.170.1
 ```
 
 Local dev (`make dev`, `make build`) uses that image directly. CI and
