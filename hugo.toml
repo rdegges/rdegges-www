@@ -33,6 +33,14 @@ resampleFilter = "lanczos"
 # SSIMULACRA2 (visually lossless) while 75 is visibly softer.
 quality = 85
 
+[imaging.webp]
+# Lossy WebP for photographs. 85 matches the JPEG quality above. q80 encodes
+# were smaller in file-size samples, but this stays at the quality already
+# measured for the site's photos. Screenshots do not use this default: the
+# image hook passes `lossless` and keeps the WebP only when it is smaller.
+quality = 85
+hint = "photo"
+
 [services]
   [services.rss]
     # The feed carried all 168 posts in full: 2,077,488 bytes, and every
@@ -152,6 +160,19 @@ tabWidth = 4
 jobTitle = "VP, AI Engineering"
 worksFor = "Snyk"
 worksForURL = "https://snyk.io"
+# A photo of the person (the generated avatar is an illustration, not a
+# face), so answer engines and knowledge panels can show who this is.
+image = "/about/ai-engineer-worlds-fair-2026.jpg"
+# Topics the About page says he works on and writes about.
+knowsAbout = [
+  "Software engineering",
+  "AI agents",
+  "Developer relations",
+  "Application security",
+  "Web authentication",
+  "Cryptography",
+  "APIs",
+]
 sameAs = [
   "https://github.com/rdegges",
   "https://bsky.app/profile/rdegges.com",

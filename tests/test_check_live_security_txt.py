@@ -259,8 +259,8 @@ class TestDeployRunsTheCheck(unittest.TestCase):
         script, packaged, url = run.groups()
         self.assertEqual(script, "./scripts/check-live-security-txt.sh")
         # The same assets directory the pre-deploy step checks and cf uploads.
-        self.assertIn("assets=.cloudflare/output/v0/workers/default/assets", deploy)
-        self.assertEqual(packaged, ".cloudflare/output/v0/workers/default/assets/.well-known/security.txt")
+        self.assertIn("assets=.cloudflare/output/v1/workers/default/assets", deploy)
+        self.assertEqual(packaged, ".cloudflare/output/v1/workers/default/assets/.well-known/security.txt")
         # The Canonical value test_security_txt.py pins for the built file.
         self.assertEqual(url, URL)
         self.assertNotIn("${{", steps[-1], "no expressions or secrets in the check step")

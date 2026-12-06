@@ -6,12 +6,12 @@
 # production build use the same Hugo, and a Dependabot bump here upgrades all
 # of them at once.
 #
-# This is Hugo's official image (extended edition, amd64 and arm64). Its
+# This is Hugo's official image (amd64 and arm64). Its
 # entrypoint runs hugo, so commands are hugo subcommands: `server`, `build`.
 
 services:
   hugo:
-    image: ghcr.io/gohugoio/hugo:v0.169.0
+    image: ghcr.io/gohugoio/hugo:v0.170.1
     container_name: rdegges-www
     ports:
       - "1313:1313"

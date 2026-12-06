@@ -72,12 +72,12 @@ jobs:
       # .well-known is a dot directory, the kind a copy step can drop.
       - name: Check the package includes security.txt
         run: |
-          if [ -z "$(find .cloudflare/output/v0 -path '*/.well-known/security.txt' -type f)" ]; then
-            echo "::error::security.txt is missing from .cloudflare/output/v0"
+          if [ -z "$(find .cloudflare/output/v1 -path '*/.well-known/security.txt' -type f)" ]; then
+            echo "::error::security.txt is missing from .cloudflare/output/v1"
             exit 1
           fi
 
-      # Wrangler 4.158 does not parse _headers or _redirects on deploy, so the
+      # Wrangler 4.169 does not parse _headers or _redirects on deploy, so the
       # dry run prints no rule summary to compare with tests/test_headers.py.
       # If a later version starts to print one, fail until that check exists.
       - name: Deploy dry run
@@ -134,7 +134,7 @@ jobs:
       # missing or empty, the package is wrong, so nothing is deployed.
       - name: Check the package before deploying
         run: |
-          assets=.cloudflare/output/v0/workers/default/assets
+          assets=.cloudflare/output/v1/workers/default/assets
           for f in .well-known/security.txt _headers; do
             if [ ! -s "$assets/$f" ]; then
               echo "::error::$f is missing or empty in $assets"
@@ -163,7 +163,7 @@ jobs:
       # the one in the package just uploaded. A green scheduled run means the
       # Expires date was renewed. No token here.
       - name: Check the live security.txt
-        run: ./scripts/check-live-security-txt.sh .cloudflare/output/v0/workers/default/assets/.well-known/security.txt https://rdegges.com/.well-known/security.txt
+        run: ./scripts/check-live-security-txt.sh .cloudflare/output/v1/workers/default/assets/.well-known/security.txt https://rdegges.com/.well-known/security.txt
 
   # Static analysis for the workflows themselves: template injection,
   # over-broad permissions, unpinned actions, credential persistence.
@@ -180,7 +180,7 @@ jobs:
           persist-credentials: false
 
       - name: Run zizmor
-        uses: zizmorcore/zizmor-action@45d7276c9ca790aabd705e31ca99c6185c3e76dd # v0.8.1
+        uses: zizmorcore/zizmor-action@1b4550e929643b8b26a62303c6bd64814271a4f1 # v0.9.2
         with:
           # Report in the job log and fail on findings, rather than uploading
           # SARIF, which needs security-events: write.
