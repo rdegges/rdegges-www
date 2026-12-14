@@ -1,7 +1,7 @@
 {
   "devDependencies": {
     "cf": "1.0.0-rc.7",
-    "wrangler": "4.171.0"
+    "wrangler": "4.171.1"
   },
   "overrides": {
     "ws": "8.23.1"
