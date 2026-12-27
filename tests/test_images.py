@@ -11,12 +11,16 @@ import glob
 import os
 import re
 import unittest
+from datetime import date, datetime
 from html.parser import HTMLParser
+from zoneinfo import ZoneInfo
 
 from helpers import PUBLIC, SiteTestCase, articles, pages, public_file
 from test_headers import matcher, raw_rules
 
 CONTENT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "content"))
+# hugo.toml's `timezone`: Hugo publishes a dated post once this zone reaches its date.
+SITE_TZ = ZoneInfo("America/Los_Angeles")
 
 # The hook's ladder, copied here so a silent edit to either side fails.
 COLUMN = 750
@@ -140,6 +144,20 @@ def article_images():
             yield page, image
 
 
+def is_published(front):
+    """Whether Hugo builds this bundle without --buildDrafts or --buildFuture.
+
+    A post merged ahead of its date stays unbuilt until then, and so do its
+    images.
+    """
+    if re.search(r"^draft:\s*true\s*$", front, re.M):
+        return False
+    published = re.search(r'^date:\s*"?(\d{4}-\d{2}-\d{2})', front, re.M)
+    if not published:
+        return True
+    return date.fromisoformat(published.group(1)) <= datetime.now(SITE_TZ).date()
+
+
 def original_urls():
     """URL paths of the JPEG/PNG/GIF masters, at the URL Hugo publishes.
 
@@ -152,6 +170,8 @@ def original_urls():
     for index in indexes:
         with open(index, encoding="utf-8") as f:
             front = f.read().split("---\n", 2)[1]
+        if not is_published(front):
+            continue
         slug = re.search(r'^slug:\s*"?([^"\n]+)"?\s*$', front, re.M)
         bundle = os.path.dirname(index)
         parent = os.path.dirname(bundle)
